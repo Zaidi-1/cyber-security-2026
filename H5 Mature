@@ -1,0 +1,121 @@
+# Kybermittari (Cybermeter): Writing Assignment
+Summary: what Kybermittari / Cybermeter is
+Kybermittari (English: Cybermeter) is a free, national cyber security assessment framework, which has been jointly developed by the National Cyber Security Centre of Traficom (NCSC-FI) and the National Emergency Supply Agency. This was the first release in October 2020. It provides Finnish organisations with a common measure and a common language to use in the "how mature is our cybersecurity?" question and allows for comparison between organisations and sectors. The tool is a Finnish, Swedish and English language, offline spreadsheet (Excel).
+
+The assessment process (User guide, p. 5–10)
+The guide suggests conducting five steps (with a checklist on p. 10): 
+
+Initiate – management determine what is to be assessed and who is the sponsor – always from the inside, a manager – and who is the facilitator – internal or external. 
+Prepare: Sponsor and facilitator agree on the operating area (critical service or function) and critical dependency (system, process, data). They also select the specialists and decide on a process (workshop based or personnel based) and timeline. Answer the practices in the spreadsheet (Answering the practices - Conduct): This requires about 1-2 work days. 
+Retailer: Identify activities for development; analyse results; set a target level (not all domains require level 3); prioritise activities in a development plan with owners; schedule plan activities and budget. Perform and update: conduct the actions and review/reassess, recommended once every 1-2 years
+
+The maturity model (User guide, p. 11–14)
+•	Four maturity indicator levels (0–3). Level 0: basic requirements not met. Level 1: basic requirements met, but ad hoc. Level 2: documented processes, sufficient resources and skills, defined roles. Level 3: steered by policies, performance goals monitored, continuous improvement.
+•	11 domains: CRITICAL, RISK, DEPENDENCIES, ASSET, ACCESS, THREAT, SITUATION, RESPONSE, WORKFORCE, ARCHITECTURE, PROGRAM. They contain 52 objectives (3–5 per domain) and many practices, each belonging to one level.
+•	Scoring in three stages: (1) each practice is answered not / partly / mostly / completely implemented, where "mostly" and "completely" count as implemented; (2) an objective reaches level 1 if 100 % of its level-1 practices are implemented, level 2 needs 100 % of level 1 and more than 50 % of level-2 practices, and level 3 works the same way; (3) a domain's level is the level of its weakest objective, which highlights the weakest link instead of averaging it away.
+•	Levels are cumulative and per domain. Level 1 needs no formal processes, only that the activity really happens.
+The reports (User guide, p. 21–24)
+The spreadsheet produces three automatic reports:
+•	a management report, based on the five NIST CSF capabilities (identify, protect, detect, respond, recover);
+•	the Cybermeter maturity report (p. 23), with all 11 domains and levels per objective, meant for security and risk professionals;
+•	a detailed NIST CSF Core report.
+The NIST cross-mapping is only indicative, because NIST CSF is not a maturity model. Results can be enriched with previous or sector reference results and exported as XML, without comments or personal data.
+The spreadsheet (brief overview)
+The workbook has a main Cybermeter tab (organisation, operating area, language, status overview), one tab per domain (objectives, practices with level, a four-option answer drop-down, free-text comments), an Investments tab (security spending of the last 24 months per domain, in EUR thousand), a DataExport tab and the report tabs [1]. As Tero Karvinen puts it, the point is "Where are we secure, where not? Don't build a giant fence and leave the door wide open." You need different stakeholders, management support and discussion, not just ticking boxes [2].
+Note on versions. The user guide describes version 1. The spreadsheet I refer to is v2.1 (2023), which builds on C2M2 v2.1. Details such as exact practice wording can differ slightly between versions.
+
+## a) Make-believe analysis: "Nordlog Oy picks its weak spots"
+Setting
+Nordlog Oy is an imaginary Finnish logistics SME (about 120 employees). It runs a regional warehouse and road-freight service for grocery retailers. Under the National Emergency Supply Agency's classification, Nordlog sits in sector Logistics, operating area Road transport. After a competitor was hit by ransomware, the CEO decides to run a first Cybermeter assessment. To keep it small, the operating area is limited to the warehouse and dispatch service. This includes the warehouse management system (WMS), the conveyor and scanner network (OT) and the carrier-booking portal.
+Person	Role	Background
+Marja	CFO, assessment sponsor	Finance; thinks in budgets and risk appetite, not in firewalls
+Teemu	IT & information security manager	Network engineer, comfortable with technical controls
+Aino	Procurement manager	Supply chain / logistics background, negotiates with carriers and IT vendors
+Jussi	Warehouse operations manager	Runs the conveyors and handheld scanners; no IT degree, knows what really happens on the floor
+Sofia	HR director	Onboarding, offboarding, training, contracts
+Leena	External facilitator (consultant)	Has run several Cybermeter workshops; keeps the discussion on the questions
+
+##The story
+The workshop is the guided half-day variant. Leena has already explained the answer options and the rule that "mostly implemented" counts as implemented. She also stressed that an honest answer should be "partly" if the practice is flawed in daily operation, even if a fix is planned. They begin with the ASSET domain, because Jussi's conveyors count as OT, and then continue to DEPENDENCIES.
+Subpoint 1: ASSET – "Do we know what we have?" (asset inventory)
+Leena: The first practice at level 1 asks if there is an inventory of the assets that support the operating area. How would you answer, Teemu?
+Teemu: Completely implemented. We have a CMDB with all servers, laptops and network devices. I update it every quarter.
+Jussi: Then why did I find four handheld scanners last month that nobody has in any list? They were running Windows CE and nobody had patched them since 2017.
+Teemu: Scanners are not IT assets, they belong to operations.
+Leena: That is exactly why the guide says that OT assets need the responsible business representatives in the room in addition to the CIO and CISO. In Cybermeter, OT includes things like automated handling and building equipment, not only classic industrial control systems. Is the inventory complete for the operating area?
+Teemu: (after a pause) No. For the IT side, yes. For the scanners and the conveyor controllers, no.
+Marja: I don't want a perfect answer in the report and a surprise in the incident. What does an honest answer say?
+Leena: Partly implemented. If the practice is flawed in reality, we select partly, even if a project is planned. We note it in the comment field.
+The group agrees on "Partly implemented" for the inventory practice and writes in the comment: "IT inventory good, OT/scanners missing, owner not assigned." Jussi volunteers to make a list of everything on his floor that has a network cable or a Wi-Fi chip.
+Result of the discussion: ASSET's level is that of its weakest objective. So the single honest "partly" at level 1 keeps the whole domain at level 0, however good Teemu's IT work is. Marja comments: "So it doesn't matter how shiny the firewall is if there are forgotten devices behind it." Teemu objects that this is harsh. Leena explains that this is exactly the design: Cybermeter shows the weakest link instead of an average.
+Subpoint 2: DEPENDENCIES – "Who can break us from outside?" (suppliers)
+Leena: Next domain. Practices ask whether the organisation identifies its critical suppliers, and whether security requirements are in contracts. Aino?
+Aino: I know our suppliers by heart: the WMS vendor, the carrier-booking portal, the telecom operator, the cloud backup. For the contracts, honestly, only the WMS contract has any security clause. The others are standard terms from 2019.
+Teemu: I didn't even know the booking portal has remote access into our network.
+Aino: It does. Carriers' staff can log in to update delivery slots. When I bought it, price and SLA were what mattered. If the vendor has a breach, we are the one stopping at the dock.
+Sofia: From the HR side: external vendor staff who get access are never in our offboarding list. We only handle our own employees.
+Marja: So what do we answer?
+Leena: Identification of critical suppliers: mostly implemented, because Aino has the knowledge even if it isn't written down. Security requirements in contracts: partly implemented, only one of four critical suppliers. Handling of supplier access: not implemented.
+The mix of expertise matters here. Aino, who comes from procurement, sees the contract gap immediately but not the remote access. Teemu knows the remote access but not the contracts. Sofia notices the offboarding gap that none of the others would have thought of. Jussi adds that when the booking portal goes down, the trucks wait. This operational impact makes the risk concrete for Marja.
+Result of the discussion: DEPENDENCIES lands at level 1 at best, held back by its weakest objective (supplier requirements and access). Marja decides the target level is 2 for DEPENDENCIES and ASSET within 12 months, but only level 1 for the other domains for now: "It is not cost-effective to chase level 3 everywhere. Let's fix the holes in the two domains that touch our dock first."
+What they ended up with
+
+
+Domain	Subpoint (paraphrased)	Answer	Comment in the tool	Resulting level
+ASSET	Inventory of assets for the operating area	Partly implemented	IT inventory good, OT/scanners missing, owner not assigned	Domain level 0 (weakest objective)
+DEPENDENCIES	Critical suppliers identified	Mostly implemented	Known by procurement, not documented	Domain level 1 at best
+DEPENDENCIES	Security requirements in supplier contracts	Partly implemented	1 of 4 critical suppliers has a clause	(limits the domain)
+DEPENDENCIES	Control of supplier access	Not implemented	Carrier portal has remote access, vendor staff not in offboarding	(limits the domain)
+Development plan (agreed in the final workshop):
+•	Jussi and Teemu inventory OT assets by the end of January.
+•	Aino adds a standard security annex to the four critical supplier contracts at their next renewal.
+•	Sofia extends the offboarding checklist to external accounts.
+•	Marja reserves budget, and the team re-assesses in twelve months.
+
+What the story shows
+•	Each person sees a different part of the picture. Several findings (scanners, supplier remote access, vendor offboarding) surfaced only because people outside cybersecurity were in the room.
+•	The scoring rule (weakest objective decides) turns the discussion from "we are fine" into "where is the hole?".
+•	The honest "partly" is uncomfortable but is exactly what makes the result useful. This follows the guide's application instruction for flawed practices.
+
+## b) Sucks or succeeds
+
+How Kybermittari could be really useless
+•	Box-ticking by one person. If the security manager fills the spreadsheet alone in an hour, without procurement, HR and operations, the answers reflect his beliefs, not reality. The tool is only as good as the discussion around it, which is also Tero's main point [2].
+•	Optimistic self-assessment. Nobody verifies the answers. Teams that fear a bad score, or want to impress management, will answer "completely implemented" for "we have a document somewhere". The 50 % rule for levels 2 and 3 can also make the score look better than reality for individual practices.
+•	Wrong scope. If the operating area is "the whole company" and processes differ between units, answers become averages that mean nothing. The guide itself warns that whole-organisation scoping needs harmonised practices.
+•	Maturity is not security. A high level shows that practices exist and are managed, not that the systems are actually hard to break. A company at level 3 can still be breached by an unpatched server. It does not replace penetration tests or technical audits.
+•	Score chasing. The goal becomes "reach level 3 everywhere" instead of fixing the risks that matter. The guide warns that the highest level in all areas may not be cost-effective and that a target level should follow risk.
+•	One-off use. Without re-assessment every one to two years and a development plan with owners and budget, the report ends up in a drawer.
+•	Sector and size fit. The framework was made for critical Finnish infrastructure. The vocabulary, the sector list and the benchmarks are Finland-centric, and for a tiny company with no CISO the 11 domains can feel heavy.
+
+How Kybermittari could be really useful
+•	Common language. The CFO, the procurement manager and the security engineer can all point at the same practice and the same level. As the story shows, it works well as a facilitation tool between non-security and security people.
+•	Weakest-link view. Taking the lowest objective as the domain level prevents gaps from being averaged away.
+•	Cheap and fast. It is free and offline (no sensitive data needs to leave the company), and a first assessment takes one to two days.
+•	Target level and prioritisation. Setting a target level per domain connects the assessment to budget and risk appetite. The Investments tab lets management see where money goes compared to maturity.
+•	Trend over time and benchmarking. Repeated assessments show progress. Anonymised reference results from NCSC-FI let a company compare with its sector.
+•	Bridge to other frameworks. The NIST CSF cross-mapping lets organisations that already use NIST report in that format.
+•	It works best when management supports it, the right people are in the room, the scope is a single critical service, the answers are honest, and the output is a development plan that is actually financed and re-assessed.
+
+## c) Competition
+Example 1: NIST Cybersecurity Framework (CSF) 2.0
+NIST CSF 2.0 (published February 2024) organises cybersecurity outcomes into six functions: Govern, Identify, Protect, Detect, Respond and Recover. It adds Implementation Examples and four Implementation Tiers (Partial, Risk Informed, Repeatable, Adaptive) that describe how rigorous an organisation's risk management is [4][5].
+•	Benefits: it is free and internationally recognised, so it works well when a company has international customers or partners. The new Govern function brings leadership, policy, roles and supply-chain risk management into focus. It is flexible and outcome-based, so it fits every sector and size. Implementation examples make it more concrete.
+•	Downsides: it is a framework, not a measuring tool, so there is no ready-made scoring sheet or benchmark. Tiers are a guide, not a required scoring, and the framework is "a guide, not a prescription", which can feel unstructured for a first-time user [5]. The Finnish user guide also notes that NIST CSF is not a maturity model [1]. Without a facilitator it is hard to compare organisations.
+•	Relation to Kybermittari: it is partly a source rather than a competitor. Cybermeter is based on NIST CSF and C2M2 and gives an indicative cross-map to NIST CSF [1]. NIST is attractive for companies outside Finland. Kybermittari is attractive when a ready scoring spreadsheet and Finnish benchmarks matter.
+Example 2: ISO/IEC 27001 (certified information security management system)
+ISO/IEC 27001:2022 is an international standard for an information security management system (ISMS), with 93 Annex A controls. It can be audited and certified by an accredited body [6].
+•	Benefits: a certificate is accepted proof for customers and in tenders. Some procurement requirements explicitly say "supplier must hold ISO 27001". It forces a documented risk management process and continual improvement, and an external auditor checks the claims, which fixes the self-assessment weakness of Kybermittari.
+•	Downsides: it is heavy and expensive. The standard itself is paid. Vendor estimates of audit cost for small and medium companies range from several thousand to tens of thousands of dollars or pounds per cycle, on top of staff time and annual surveillance audits [7]. Those figures come from consultancy and software vendors, so read them with care. It is a pass/fail certification of a management system, not a level-by-level roadmap, so it gives less guidance on "what to improve next" than a maturity model.
+•	Relation to Kybermittari: they complement each other. Kybermittari can serve as a cheap readiness check and progress tracker before or alongside an ISO 27001 project. Traficom's own material places it next to ISO 27001 and NIST in a landscape of risk management, security management and controls frameworks [8].
+
+
+Sources
+1.	Traficom / NCSC-FI: Cybermeter – User guide, V1 (p. 3–32).
+2.	Tero Karvinen: Kybermittari – Traficom security maturity spreadsheet.
+3.	Traficom: Kybermittari assessment tool v2.1 (spreadsheet).
+4.	NIST: The NIST Cybersecurity Framework (CSF) 2.0, CSWP 29, February 2024.
+5.	LogicGate: Understanding NIST Cybersecurity Framework 2.0; Protiviti: NIST Releases Version 2.0 of Its Cybersecurity Framework.
+6.	Worknest: ISO 27001 compliance for SMBs.
+7.	ISMS.online: ISO 27001:2022 audit cost (vendor estimate); HiComply: ISO 27001 for small businesses.
+8.	Traficom / NCSC-FI: Kybermittari service overview (Finnish presentation, 2024).
