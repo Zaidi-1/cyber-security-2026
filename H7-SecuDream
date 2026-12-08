@@ -1,0 +1,84 @@
+# h7 SecuDream™: Securing the Supply Chain
+
+*The cyber security course of my dreams*
+
+## Why this course
+
+My background is a BBA in Supply Chain and almost five years in IT supply chain. A company can protect its own network well and still be exposed through a supplier, a software update or a device sitting in a warehouse. My dream course follows one product from sourcing to disposal and asks at every step: **what can go wrong, who owns the risk, and what do we do about it?**
+
+## Goals
+
+After the course, the student can:
+
+1. Build a threat model for a supply chain process and prioritise the key risks.
+2. Assess a supplier's security and turn the findings into purchasing and contract requirements.
+3. Carry out basic hands-on security tasks and explain what they show.
+4. Lead the first hours of an incident that starts at a third party.
+5. Justify a security investment to management in business language.
+
+## Format
+
+- Eight weekly evening sessions of three hours.
+- One fictional company, **NordParts**, an IT hardware distributor, used all course long.
+- Each session: 45 min theory and cases, 20 min facilitated discussion, 30 min student presentations, 70 min exercise, 15 min breaks and wrap-up.
+- Students choose their own presentation topic.
+
+## Agenda and exercises
+
+| # | Theme | Exercise | Type |
+|---|-------|----------|------|
+| 1 | Threat modelling: follow the product | Map NordParts' flow of goods, data and money, then apply STRIDE | Group work |
+| 2 | How attackers get in through third parties (SolarWinds, NotPetya, Log4Shell) | Trace one attack step by step and mark where it could have been stopped | Case study |
+| 3 | Supplier risk and secure procurement | Buyer and supplier negotiate security clauses, price and delivery time | Roleplay |
+| 4 | Identity and access for employees, vendors and bots | Set up a password manager and multi-factor authentication; design offboarding for a departing vendor | Hands-on lab |
+| 5 | Encryption, hashes and software integrity | Verify a download's hash and signature; read a software bill of materials (SBOM) | Hands-on lab |
+| 6 | Hardware lifecycle: sourcing, warehousing, returns and disposal | Spot tampered or counterfeit goods; write a data wiping procedure for returned devices | Simulation and written task |
+| 7 | Incident response and business continuity | "Friday 16:00": the main logistics provider is hit by ransomware | Tabletop exercise |
+| 8 | Maturity, regulation, AI and the future | Pitch a 12-month security roadmap to a mock board; run a deepfake invoice fraud scenario | Presentation and discussion |
+
+**Weekly homework:** one short reading, one applied task and a few lines of reflection: *how would this show up at work?*
+
+**Final task:** a security assessment of one process, with the top five risks, an owner for each, the cost of action and the cost of doing nothing.
+
+## Models and frameworks
+
+| Framework | What I would use it for |
+|-----------|-------------------------|
+| STRIDE | Finding threats systematically |
+| NIST Cybersecurity Framework 2.0 | Structuring the whole security programme, including governance |
+| NIST SP 800-161 | Managing cyber risk in the supply chain |
+| MITRE ATT&CK | Describing what attackers actually do |
+| ISO/IEC 27001 | Running information security as a management system |
+| NIS2 and the Cyber Resilience Act | Understanding EU obligations for organisations and digital products |
+
+**My wouldn't-it-be-nice framework:** a one-page *Supplier Trust Scorecard* that puts security next to price, quality and delivery performance. It would rate each supplier's access to our systems, how critical they are, how quickly they report incidents and how easily we could replace them.
+
+## Visitors, excursions and special events
+
+Budget: unlimited.
+
+- **Guest panel:** a CISO, a procurement manager and a cyber insurer discuss the same breach and where they disagree.
+- **Ethical hacker visit:** a demonstration of how public information about suppliers can be used to plan an attack.
+- **Port and warehouse excursion:** see where physical and digital security meet.
+- **Security operations centre visit:** follow how an alert is investigated.
+- **48-hour simulation:** a live NordParts crisis with actors playing customers, journalists and regulators.
+- **Capture the flag:** mixed teams, so that business and technical students need each other.
+
+## Rationale
+
+- **One company throughout:** each week builds on the last, so the topics connect.
+- **Supply chain focus:** purchasing decisions are also security decisions, and I want to be able to take part in them.
+- **Roleplay and tabletop exercises:** real security work involves negotiating and deciding with incomplete information.
+- **Student presentations:** explaining a topic to others is a good test of whether I understand it.
+- **Light hands-on labs:** managers need enough practice to ask technical teams good questions.
+- **Looking ahead:** I would expect AI-assisted fraud and software dependencies to matter more, so they get a place in the course.
+
+## Sources
+
+- Karvinen, T. Cyber Security course, assignment h7 SecuDream: https://terokarvinen.com/cyber-security/
+- NIST Cybersecurity Framework: https://www.nist.gov/cyberframework
+- NIST SP 800-161 Rev. 1: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+- MITRE ATT&CK: https://attack.mitre.org/
+- ISO/IEC 27001: https://www.iso.org/standard/27001
+- NIS2 Directive: https://eur-lex.europa.eu/eli/dir/2022/2555/oj
+- Cyber Resilience Act: https://eur-lex.europa.eu/eli/reg/2024/2847/oj
